@@ -15,8 +15,8 @@ const DemoReelContext = createContext<ReelContext>({
 })
 
 /**
- * Wraps the demo tiles and tracks which clip is playing so only ONE video is
- * ever mounted at a time. Everything else stays a cheap poster image.
+ * Tracks which cut is playing with sound, so only ONE full video is ever mounted
+ * at a time. Wrap every DemoTile and FilmScreen on a page in the same reel.
  */
 export function DemoReel({ children }: { children: ReactNode }) {
     const [activeId, setActiveId] = useState<string | null>(null)
@@ -27,24 +27,21 @@ export function DemoReel({ children }: { children: ReactNode }) {
     )
 }
 
+export function useDemoReel() {
+    return useContext(DemoReelContext)
+}
+
 type DemoTileProps = {
     id: string
     src: string
     poster: string
     label: string
     orientation?: "landscape" | "portrait"
-    featured?: boolean
 }
 
-export function DemoTile({
-    id,
-    src,
-    poster,
-    label,
-    orientation = "landscape",
-    featured = false,
-}: DemoTileProps) {
-    const { activeId, setActiveId } = useContext(DemoReelContext)
+/** A cut behind its poster: the video is only mounted, and fetched, on click. */
+export function DemoTile({ id, src, poster, label, orientation = "landscape" }: DemoTileProps) {
+    const { activeId, setActiveId } = useDemoReel()
     const active = activeId === id
     const videoRef = useRef<HTMLVideoElement>(null)
     const posterButtonRef = useRef<HTMLButtonElement>(null)
@@ -55,16 +52,9 @@ export function DemoTile({
             videoRef.current?.focus()
         }
     }, [active])
-    const tileClass = [
-        styles.tile,
-        orientation === "portrait" ? styles.portrait : styles.landscape,
-        featured ? styles.featured : "",
-    ]
-        .filter(Boolean)
-        .join(" ")
 
     return (
-        <div className={tileClass}>
+        <div className={`${styles.tile} ${orientation === "portrait" ? styles.portrait : styles.landscape}`}>
             {active ? (
                 <video
                     ref={videoRef}
@@ -91,20 +81,10 @@ export function DemoTile({
                     aria-label={`Play ${label}`}
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                        className={styles.media}
-                        src={poster}
-                        alt={label}
-                        // The featured tile sits near the top of /demo and is a
-                        // likely LCP element — don't lazy-load it.
-                        loading={featured ? "eager" : "lazy"}
-                        fetchPriority={featured ? "high" : undefined}
-                    />
-                    <span className={styles.scrim} aria-hidden />
+                    <img className={styles.media} src={poster} alt="" loading="lazy" />
                     <span className={styles.playIcon} aria-hidden>
-                        <Play size={featured ? 30 : 22} fill="currentColor" strokeWidth={0} />
+                        <Play size={22} fill="currentColor" strokeWidth={0} />
                     </span>
-                    <span className={styles.ticks} aria-hidden />
                 </button>
             )}
         </div>

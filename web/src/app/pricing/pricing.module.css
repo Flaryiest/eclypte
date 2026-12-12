@@ -1,344 +1,176 @@
-.page {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: clip;
-}
+/* Hallmark · shape: Catalogue · genre: atmospheric · theme: brand · redesign: full · job: try
+ * paper: oklch(14% 0.025 295) · accent: oklch(78% 0.145 74) · display: PP Neue Montreal · body: PP Neue Montreal · hero: Banner · nav: wordmark left, links right, over the sky · footer: one quiet row · signature: the artwork's sky sinking into one panel of three prices
+ * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E4 S4 R5 V4 · weakest: P, a price list should not argue; the prices are the largest thing after the headline */
+/* Hallmark · dropped "Most popular" · 46a: nobody has measured it, and the owner removed the other invented figures */
 
-.main {
-    display: flex;
-    flex-direction: column;
-    gap: 6rem;
-    width: 100%;
-    padding-bottom: 6rem;
-}
-
-/* ---- hero ---- */
-.hero {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 11rem 2rem 0;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-    align-items: flex-start;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    color: var(--color-highlight);
-    font-family: var(--font-neue);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-}
-
-.eyebrow::after {
-    content: "";
-    width: 48px;
-    height: 1px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--color-highlight) 80%, transparent), transparent);
-}
-
-.title {
-    font-family: var(--font-eiko);
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    font-weight: 500;
-    line-height: 0.96;
-    letter-spacing: -0.01em;
-    opacity: 0;
-    transform: translateY(22px);
-    animation: pricingFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-}
-
-.subtitle {
-    font-family: var(--font-neue);
-    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-    line-height: 1.6;
-    color: var(--color-subtitle, #f0f0f0);
-    max-width: 52ch;
-    opacity: 0;
-    transform: translateY(22px);
-    animation: pricingFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-}
-
-@keyframes pricingFadeUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ---- tiers ---- */
-.tiers {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 2rem;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.4rem;
-    align-items: start;
-}
-
-.card {
+.top {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-    padding: 2rem 1.8rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    isolation: isolate;
+    padding-top: clamp(13rem, 36svh, 24rem);
 }
 
-.card:nth-child(2) {
-    transition-delay: 0.1s;
-}
-
-.card:nth-child(3) {
-    transition-delay: 0.2s;
-}
-
-/* Progressive enhancement: visible by default (no-JS safe); hidden only
-   between the observer arming the wrapper and the reveal firing. */
-[data-reveal-armed]:not([data-revealed]) .card {
-    opacity: 0;
-    transform: translateY(26px);
-}
-
-.card:hover {
-    border-color: rgba(255, 255, 255, 0.24);
-}
-
-.cardFeatured {
-    border-color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
-    background:
-        radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--color-highlight) 10%, transparent), transparent 70%),
-        rgba(255, 255, 255, 0.02);
-    box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--color-highlight) 60%, transparent);
-}
-
-.cardFeatured:hover {
-    border-color: color-mix(in srgb, var(--color-highlight) 85%, transparent);
-}
-
-.popularTag {
+.sky {
     position: absolute;
-    top: -0.7rem;
-    left: 1.8rem;
-    background: var(--color-highlight);
-    color: var(--color-on-highlight);
-    font-family: var(--font-neue);
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.6rem;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: clamp(30rem, 74svh, 46rem);
+    overflow: hidden;
 }
 
-.planName {
-    font-family: var(--font-neue);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin: 0; /* was a <p>; now an <h2> — kill the heading's UA margin */
-    color: var(--color-secondary, #cacaca);
+.sky img {
+    object-fit: cover;
+    object-position: 46% 40%;
+}
+
+/* The sky sinks into the page's ground before the prices start. */
+.sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        var(--color-background) 8%,
+        color-mix(in oklab, var(--color-background) 72%, transparent) 46%,
+        transparent 88%
+    );
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-2xl);
+}
+
+.intro h1 {
+    max-width: 12ch;
+}
+
+.intro p {
+    max-width: 30ch;
+}
+
+/* ---- one panel, three prices ---- */
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-2xl);
+    border-radius: var(--radius-screen);
+    background: var(--color-surface);
+}
+
+.plan {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    justify-items: start;
+    padding: var(--space-xl);
+}
+
+.plan + .plan {
+    border-left: 1px solid var(--color-rule);
+}
+
+.name {
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
 }
 
 .price {
     display: flex;
     align-items: baseline;
-    gap: 0.5rem;
-}
-
-.priceNum {
-    font-family: var(--font-eiko);
-    font-size: 3rem;
+    gap: var(--space-xs);
+    margin-top: var(--space-lg);
+    font-size: clamp(4rem, 7vw, 7rem);
     font-weight: 500;
-    line-height: 1;
-    color: var(--color-primary, #fff);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
 }
 
-.pricePeriod {
-    font-family: var(--font-neue);
-    font-size: 0.85rem;
-    color: var(--color-secondary, #cacaca);
+.price span {
+    color: var(--color-secondary);
+    font-size: var(--text-md);
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 .tagline {
-    font-family: var(--font-neue);
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: var(--color-secondary, #cacaca);
-    min-height: 2.7em;
+    max-width: 26ch;
+    margin-top: var(--space-lg);
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    text-wrap: pretty;
 }
 
-.featureList {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    padding: 1.2rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.feature {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    font-family: var(--font-neue);
-    font-size: 0.92rem;
-    color: var(--color-subtitle, #f0f0f0);
-}
-
-.featureIcon {
-    flex-shrink: 0;
-    color: var(--color-highlight);
-}
-
-.cardButton {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0.7rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: var(--color-primary, #fff);
-    font-family: var(--font-neue);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.cardButton:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.5);
-}
-
-.cardButtonPrimary {
-    background: var(--color-highlight);
-    border-color: var(--color-highlight);
-    color: var(--color-on-highlight);
-}
-
-.cardButtonPrimary:hover {
-    background: #f0b94e;
-    border-color: #f0b94e;
-    box-shadow: 0 2px 36px 4px color-mix(in srgb, var(--color-highlight) 40%, transparent);
-}
-
-/* ---- faq ---- */
-.faqSection {
-    max-width: 880px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 2rem;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.sectionHead {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.sectionTitle {
-    font-family: var(--font-eiko);
-    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-    font-weight: 500;
-    line-height: 1.04;
-}
-
-.faqList {
-    display: flex;
-    flex-direction: column;
-}
-
-.faqRow {
+.features {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 2rem;
-    padding: 1.6rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    align-content: start;
+    gap: var(--space-sm);
+    margin-block: var(--space-lg) var(--space-xl);
+    color: var(--color-secondary);
 }
 
-.faqQ {
-    font-family: var(--font-eiko);
-    font-size: 1.15rem;
+.features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.features svg {
+    flex: none;
+    color: var(--color-primary);
+}
+
+/* ---- questions ---- */
+.faq {
+    padding-block: var(--section-gap-l) var(--section-gap-s);
+}
+
+.questions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--gap-columns);
+    margin-top: var(--space-2xl);
+}
+
+.question {
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-title);
     font-weight: 500;
-    color: var(--color-primary, #fff);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
 }
 
-.faqA {
-    font-family: var(--font-neue);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--color-secondary, #cacaca);
+.answer {
+    max-width: 48ch;
+    color: var(--color-secondary);
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    text-wrap: pretty;
 }
 
-/* ---- responsive ---- */
-@media (min-width: 901px) {
-    [data-revealed] .cardFeatured {
-        transform: translateY(-12px);
-    }
-}
-
-@media (max-width: 900px) {
-    .tiers {
-        grid-template-columns: 1fr;
-        max-width: 460px;
+@media (max-width: 60rem) {
+    .plans,
+    .questions {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .tagline {
-        min-height: 0;
-    }
-
-    .faqRow {
-        grid-template-columns: 1fr;
-        gap: 0.6rem;
+    .plan + .plan {
+        border-top: 1px solid var(--color-rule);
+        border-left: 0;
     }
 }
 
-@media (max-width: 768px) {
-    .main {
-        gap: 4.5rem;
+@media (max-width: 40rem) {
+    .plan {
+        padding: var(--space-lg);
     }
 
-    .hero {
-        padding-top: 8rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .title,
-    .subtitle {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
-
-    .card,
-    [data-reveal-armed]:not([data-revealed]) .card {
-        opacity: 1;
-        transform: none;
-        transition: border-color 0.3s ease;
-    }
-
-    [data-revealed] .cardFeatured {
-        transform: none;
+    .questions {
+        gap: var(--space-xl);
+        margin-top: var(--space-xl);
     }
 }

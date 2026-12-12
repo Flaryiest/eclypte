@@ -1,44 +1,19 @@
 import styles from "./footer.module.css"
 import Link from "next/link"
+
 export default function Footer() {
-    return <footer className={styles.container}>
-        <div className={styles.footer}>
-            <div className={styles.top}>
-                <div className={styles.left}>
-                    <h3 className={styles.title}>Eclypte</h3>
-                </div>
-                <div className={styles.right}>
-                    <div className={styles.resources}>
-                        <h4 className={styles.resourcesTitle}>Resources</h4>
-                        <ul className={styles.resourcesList}>
-                            <li>
-                                <Link href="/demo">Demo</Link>
-                            </li>
-                            <li>
-                                <Link href="/pricing">Pricing</Link>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 className={styles.legalTitle}>Legal</h4>
-                        <ul className={styles.legalList}>
-                            <li>
-                                <a href="https://twitter.com/eclypte" target="_blank" rel="noopener noreferrer">Twitter</a>
-                            </li>
-                            <li>
-                                <a href="https://linkedin.com/company/eclypte" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 className={styles.contactTitle}>Contact Us</h4>
-                        <p className={styles.contactInfo}>Email: info@eclypte.com</p>
-                    </div>
-                </div>
+    return (
+        <footer className={styles.footer}>
+            <div className={styles.inner}>
+                <p className={styles.legal}>© 2026 Eclypte. All rights reserved.</p>
+                <nav className={styles.links} aria-label="Footer">
+                    <Link className={styles.link} href="/demo">Demo</Link>
+                    <Link className={styles.link} href="/pricing">Pricing</Link>
+                    <a className={styles.link} href="https://twitter.com/eclypte" target="_blank" rel="noopener noreferrer">Twitter</a>
+                    <a className={styles.link} href="https://linkedin.com/company/eclypte" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a className={styles.link} href="mailto:info@eclypte.com">info@eclypte.com</a>
+                </nav>
             </div>
-            <div className={styles.bottom}>
-                <span>© 2026 Eclypte. All rights reserved.</span>
-            </div>
-        </div>
-    </footer>
+        </footer>
+    )
 }

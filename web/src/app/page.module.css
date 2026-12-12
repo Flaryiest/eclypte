@@ -1,390 +1,177 @@
-.page {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: clip;
-    /* min-height: 300dvh;  Remove later */
-}
+/* Hallmark · shape: Photographic · genre: atmospheric · theme: brand · redesign: full · job: try
+ * paper: oklch(14% 0.025 295) · accent: oklch(78% 0.145 74) · display: PP Neue Montreal · body: PP Neue Montreal · hero: Poster · nav: wordmark left, links right, over the picture · footer: one quiet row · signature: the whole Tokyo artwork, edge to edge
+ * axes: dark/grotesk-sans/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a dark film hero is common ground; the owner's own artwork and real cuts carry it, and the score plays the planner's real numbers */
+/* Hallmark · dropped 10k+, 250k+, 5M+, "Growth in days, not years", product-placeholder.svg · the owner says the statistics were invented */
+/* Hallmark · dropped "Resources", "Legal", "Contact Us" · footer labels over two links each, and Legal headed the social links */
 
-.main {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    width: 100%;
-}
-
-.heroContainer {
+/* ---- hero ---- */
+.hero,
+.close {
     position: relative;
-    height: 100vh; /* fallback for older browsers */
-    height: 100dvh; /* tracks the real mobile viewport (URL bar show/hide) */
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    justify-content: center;
-    align-items: center;
-    padding-right: 10rem;
-}
-
-.heroTextContainer {
-    position: relative;
-    z-index: 10000;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-    width: 100%;
-    max-width: 1200px;
-    margin-bottom: 10rem;
-    box-sizing: content-box;
-    margin-left: 4rem;
-}
-
-.heroText {
-    font-size: 4.5rem;
-    font-weight: 500;
-    font-family: var(--font-eiko);
-    z-index: 10;
-    max-width: 1200px;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.4);
-}
-
-.heroDescription {
-    font-size: 1.7rem;
-    font-style: italic;
-    font-weight: 500;
-    font-family: var(--font-neue);
-    color: var(--color-subtitle);
-    max-width: 800px;
-    z-index: 10;
-    width: 100%;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9), 0 0 50px rgba(0, 0, 0, 0.6), 0 0 80px rgba(0, 0, 0, 0.3);
-}
-
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.stepsContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    width: 100%;
-    max-width: 100dvw;
-    margin: 0 auto;
-    padding-top: 2rem;
-    justify-content: center;
-    align-items: center;
-    margin: 8rem 0;
-    margin-top: 1rem;
-}
-
-.stepsTextContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
-    max-width: 100dvw;
-    border-radius: 20px;
     box-sizing: border-box;
-    padding: 4rem;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
 }
 
-/* Progressive enhancement: visible by default (no-JS safe); the pre-reveal
-   hidden state applies only once the observer has armed the wrapper. */
-.stepsTitle {
-    font-family: var(--font-neue);
-    font-size: 3rem;
-    font-weight: 400;
-    color: var(--color-primary);
-    transform-origin: 0% 50%;
-    transition:
-        opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+.hero {
+    min-height: 600px;
+    height: 100svh;
+    padding-bottom: var(--space-xl);
 }
 
-[data-reveal-armed]:not([data-revealed]) .stepsTitle {
-    opacity: 0;
-    transform: translateY(30px) rotate(5deg);
-    filter: blur(8px);
+.heroArt,
+.closeArt {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.stepsDescription {
-    font-family: var(--font-neue);
-    font-size: 1.4rem;
-    color: var(--color-primary);
-    max-width: 70ch;
+.heroArt {
+    object-position: 50% 60%;
+}
+
+/* The picture sinks into the page's own ground, so text sits on ink, not art. */
+.hero::after,
+.close::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to top,
+        var(--color-background) 2%,
+        color-mix(in oklab, var(--color-background) 58%, transparent) 34%,
+        transparent 66%
+    );
+}
+
+.heroLine {
+    margin-block: var(--space-md) var(--space-lg);
+}
+
+/* ---- the big screen ---- */
+.film {
+    scroll-margin-top: var(--nav-height);
+    padding-block: var(--section-gap) 0;
+}
+
+/* ---- the score ---- */
+.score {
+    padding-block: var(--section-gap-l);
+}
+
+.scoreHead {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.scoreHead .lead {
+    max-width: 46ch;
+}
+
+/* ---- more cuts: 16:9, 16:9 and 9:16 at one shared height ---- */
+.reels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7778fr) minmax(0, 1.7778fr) minmax(0, 0.5625fr);
+    gap: var(--space-xl) 20px;
+}
+
+/* ---- steps ---- */
+.steps {
+    scroll-margin-top: var(--nav-height);
+    padding-block: var(--section-gap-l);
 }
 
 .stepsGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0 2rem;
-    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl) var(--gap-columns);
 }
 
-.aboutBand {
-    position: relative;
-    width: 100%;
-    padding: 11rem 0;
-    margin-top: 4rem;
+.stepList {
+    display: grid;
+    gap: var(--space-2xl);
+}
+
+.stepTitle,
+.stepLine {
+    max-width: 30ch;
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+}
+
+.stepLine {
+    color: var(--color-muted);
+    text-wrap: pretty;
+}
+
+/* ---- close: from the rooftop down to the street ---- */
+.close {
+    min-height: min(92svh, 900px);
+    padding-bottom: var(--space-3xl);
+}
+
+.close::after {
     background:
-        radial-gradient(ellipse 80% 60% at 50% 50%, color-mix(in srgb, var(--color-highlight) 8%, transparent), transparent 70%),
-        linear-gradient(180deg, color-mix(in srgb, var(--color-highlight) 2%, transparent) 0%, rgba(0, 0, 0, 0.35) 50%, color-mix(in srgb, var(--color-highlight) 2%, transparent) 100%);
-    isolation: isolate;
+        linear-gradient(to top, var(--color-background) 2%, color-mix(in oklab, var(--color-background) 62%, transparent) 42%, transparent 74%),
+        linear-gradient(to bottom, var(--color-background), transparent 30%);
 }
 
-.aboutBand::before,
-.aboutBand::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-highlight) 50%, transparent), transparent);
-    pointer-events: none;
+.closeArt {
+    object-position: 53% 50%;
 }
 
-.aboutBand::before {
-    top: 0;
-}
-
-.aboutBand::after {
-    bottom: 0;
-}
-
-.aboutContainer {
+.closeRow {
     display: flex;
-    flex-direction: row;
-    gap: 4rem;
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    box-sizing: border-box;
-    justify-content: center;
-}
-
-.aboutTitle {
-    flex: 1;
-    text-align: center;
-    font-size: 3.2rem;
-    font-family: var(--font-eiko);
-}
-
-.aboutDescription {
-    flex: 1.4;
-    font-family: var(--font-neue);
-    font-size: 1.5rem;
-    color: var(--color-primary);
-    line-height: 1.6;
-    box-sizing: border-box;
-    margin-left: 4rem;
-    margin-top: 1rem;
-}
-
-.statsContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-    margin-top: 6rem;
-}
-
-.steps {
-    max-width: 1400px;
-    width: 100%;
-    /* box-sizing: border-box; */
-    padding: 2rem;
-    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
     justify-content: space-between;
-
+    gap: var(--space-lg) var(--space-2xl);
 }
 
-.statsLeft {
-    flex: 1;
-    display: flex;
-    justify-content: center;
+.closeHeading {
+    min-width: 0;
+    max-width: 11ch;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    font-size: clamp(2.75rem, 6vw, 6.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
 }
 
-.statsImage {
-    height: 640px;
-    width: 400px;
+.closeBody {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-lg);
+    max-width: 30rem;
 }
 
-.statsRight {
-    flex: 1.4;
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-}
-
-.statsCardContainer {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-}
-
-
-.statsTitle {
-    font-family: var(--font-outfit), system-ui, sans-serif;
-    font-size: 2.8rem;
-    text-align: center;
-}
-
-.ctaContainer {
-    min-height: 720px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    max-width: 100dvw;
-}
-
-.cta {
-    display: flex;
-    max-width: 1400px;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-}
-
-.ctaButton {
-    font-family: var(--font-outfit), system-ui, sans-serif;
-    font-size: 3rem;
-    /* Rendered as a Link now — inline-block so transform/padding behave. */
-    display: inline-block;
-    text-align: center;
-    background: rgb(240, 240, 240);
-    color: black;
-    border-radius: 1rem;
-    padding: 1rem 2rem;
-    font-weight: 600;
-    box-shadow: 0px 2px 40px 10px color-mix(in srgb, var(--color-highlight) 22%, transparent);
-    border: none;
-    cursor: pointer;
-    position: relative;
-    z-index: 5;
-    transition:
-        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 0.3s ease;
-}
-
-.ctaButton:hover {
-    transform: scale(1.03);
-    box-shadow: 0px 2px 50px 14px color-mix(in srgb, var(--color-highlight) 35%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ctaButton {
-        transition: box-shadow 0.3s ease;
-    }
-
-    .ctaButton:hover {
-        transform: none;
-    }
-}
-
-
-@media (max-width: 768px) {
-    .heroContainer {
-        padding-right: 0;
-    }
-
-    .heroTextContainer {
-        margin-left: 0;
-        margin-bottom: 4rem;
-        padding: 0 1.5rem;
-        box-sizing: border-box;
-    }
-
-    .heroText {
-        font-size: 2.2rem;
-    }
-
-    .heroDescription {
-        font-size: 1.1rem;
-    }
-
-    .steps {
-        flex-direction: column;
-        gap: 4rem;
-    }
-
-    .stepsTitle {
-        font-size: 1.8rem;
-    }
-
-    .stepsDescription {
-        font-size: 1.1rem;
-    }
-
-    .stepsTextContainer {
-        padding: 2rem 1.5rem;
-    }
-
+@media (max-width: 60rem) {
     .stepsGrid {
-        grid-template-columns: 1fr;
-        padding: 0 1.5rem;
-    }
-
-    .aboutBand {
-        padding: 4rem 0;
-    }
-
-    .aboutContainer {
-        flex-direction: column;
-        padding: 0 1.5rem;
-    }
-
-    .aboutDescription {
-        margin-left: 0;
-        margin-top: 0rem;
-        padding: 3rem;
-    }
-
-    .ctaButton {
-        margin: 0rem 3rem;
-        font-size: 2rem;
-    }
-
-    .statsImage {
-        width: 100%;
-        max-width: 400px;
-        height: auto;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .stepsTitle,
-    [data-reveal-armed]:not([data-revealed]) .stepsTitle {
-        opacity: 1;
-        transform: none;
-        filter: none;
-        transition: none;
+@media (max-width: 48rem) {
+    .reels {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .heroText,
-    .heroDescription {
-        animation: none;
-        opacity: 1;
-        transform: none;
+    .tallReel {
+        width: 60%;
+    }
+}
+
+@media (max-width: 40rem) {
+    .close {
+        padding-bottom: var(--space-2xl);
     }
 }

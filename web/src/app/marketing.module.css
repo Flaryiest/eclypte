@@ -1,0 +1,146 @@
+/* Hallmark · component: marketing shell · genre: atmospheric · theme: brand · states: 8 · contrast: pass · v2.0.0 */
+
+/* Type, container and buttons shared by the landing, demo and pricing pages.
+   One family, two weights; sizes and colours come from the tokens in globals.css. */
+.page {
+    width: 100%;
+    overflow-x: clip;
+    background: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-neue);
+    font-size: var(--text-md);
+    line-height: 1.5;
+}
+
+.page ::selection {
+    background: var(--color-primary);
+    color: var(--color-background);
+}
+
+.container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---- type ---- */
+.headline,
+.heading {
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.headline {
+    font-size: var(--text-display);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+}
+
+.heading {
+    max-width: 17ch;
+    font-size: var(--text-section);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+}
+
+.line,
+.lead {
+    font-size: var(--text-lead);
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+
+.line {
+    max-width: 46ch;
+}
+
+.lead {
+    max-width: 38ch;
+    color: var(--color-secondary);
+}
+
+.caption {
+    margin-top: var(--space-md);
+    color: var(--color-secondary);
+}
+
+.caption span {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* A section's heading, with its line or action at the far edge. */
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg) var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+}
+
+.wide {
+    max-width: none;
+}
+
+/* ---- buttons ---- */
+.primary,
+.quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.primary {
+    background: var(--color-primary);
+    color: var(--color-background);
+}
+
+.primary:hover {
+    background: var(--color-secondary);
+}
+
+.quiet {
+    background: var(--color-rule);
+    color: var(--color-primary);
+}
+
+.quiet:hover {
+    background: var(--color-rule-strong);
+}
+
+.primary:active,
+.quiet:active {
+    transform: translateY(1px);
+}
+
+.primary:focus-visible,
+.quiet:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+    .head {
+        margin-bottom: var(--space-xl);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary,
+    .quiet {
+        transition: none;
+    }
+}

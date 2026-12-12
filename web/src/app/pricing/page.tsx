@@ -1,9 +1,16 @@
+import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { Check } from "lucide-react"
-import styles from "./pricing.module.css"
 import Navbar from "@components/navbar/navbar"
 import Footer from "@components/footer/footer"
-import Reveal from "@components/reveal/reveal"
+import ui from "../marketing.module.css"
+import styles from "./pricing.module.css"
+
+export const metadata: Metadata = {
+    title: "Pricing, Eclypte",
+    description: "Start free, then $12 or $29 a month. Plans are month to month.",
+}
 
 type Tier = {
     name: string
@@ -12,7 +19,8 @@ type Tier = {
     tagline: string
     features: string[]
     cta: string
-    featured?: boolean
+    /** The plan that gets the page's one filled button. */
+    lead?: boolean
 }
 
 const TIERS: Tier[] = [
@@ -37,7 +45,7 @@ const TIERS: Tier[] = [
             "Priority render queue",
         ],
         cta: "Go Creator",
-        featured: true,
+        lead: true,
     },
     {
         name: "Studio",
@@ -57,88 +65,84 @@ const TIERS: Tier[] = [
 const FAQ: { q: string; a: string }[] = [
     {
         q: "What counts as an edit?",
-        a: "One song paired with one source video, planned and rendered into a finished AMV. Re-rendering the same edit doesn't count again.",
+        a: "One song paired with one source video, planned and rendered into a finished AMV. Re-rendering the same edit doesn’t count again.",
     },
     {
         q: "Can I cancel anytime?",
-        a: "Yes — plans are month to month. Cancel whenever and you keep access through the end of the billing period.",
+        a: "Yes, plans are month to month. Cancel whenever and you keep access through the end of the billing period.",
     },
     {
         q: "What formats can I export?",
-        a: "Reels 9:16 and YouTube 16:9 out of the box, with audio trimming and crop focus. WAV audio and MP4 video in.",
+        a: "Reels 9:16 and YouTube 16:9, with audio trimming and crop focus. Bring an MP4 film and a song in WAV, MP3, M4A, AAC, FLAC or OGG.",
     },
     {
         q: "Who owns the videos?",
-        a: "You do. Eclypte never claims rights to your renders — make sure you have the rights to the source material you upload.",
+        a: "You do. Eclypte never claims rights to your renders. Make sure you have the rights to the source material you upload.",
     },
 ]
 
-function PricingCard({ tier }: { tier: Tier }) {
-    const className = tier.featured ? `${styles.card} ${styles.cardFeatured}` : styles.card
-    return (
-        <article className={className}>
-            {tier.featured && <span className={styles.popularTag}>Most popular</span>}
-            {/* Heading so screen-reader users can jump between plans. */}
-            <h2 className={styles.planName}>{tier.name}</h2>
-            <p className={styles.price}>
-                <span className={styles.priceNum}>{tier.price}</span>
-                <span className={styles.pricePeriod}>{tier.period}</span>
-            </p>
-            <p className={styles.tagline}>{tier.tagline}</p>
-            <ul className={styles.featureList}>
-                {tier.features.map((feature) => (
-                    <li key={feature} className={styles.feature}>
-                        <Check size={16} className={styles.featureIcon} aria-hidden />
-                        {feature}
-                    </li>
-                ))}
-            </ul>
-            <Link
-                href="/dashboard"
-                className={tier.featured ? `${styles.cardButton} ${styles.cardButtonPrimary}` : styles.cardButton}
-            >
-                {tier.cta}
-            </Link>
-        </article>
-    )
-}
-
 export default function PricingPage() {
     return (
-        <div className={styles.page}>
+        <div className={ui.page} data-theme="night">
             <Navbar />
-            <main className={styles.main}>
-                <section className={styles.hero}>
-                    <p className={styles.eyebrow}>Pricing</p>
-                    <h1 className={styles.title}>
-                        Simple, while
-                        <br />
-                        you create.
-                    </h1>
-                    <p className={styles.subtitle}>
-                        Start free. Upgrade when you ship. No render is locked behind a contract.
-                    </p>
+            <main>
+                <section className={styles.top}>
+                    <div className={styles.sky}>
+                        <Image
+                            src="/assets/shots/sky-wide.webp"
+                            alt=""
+                            fill
+                            sizes="(max-width: 40rem) 260vw, 100vw"
+                            loading="eager"
+                            fetchPriority="high"
+                        />
+                    </div>
+                    <div className={`${ui.container} ${styles.intro}`}>
+                        <h1 className={ui.headline}>Simple, while you create.</h1>
+                        <p className={ui.line}>
+                            Start free. Upgrade when you ship. No render is locked behind a contract.
+                        </p>
+                    </div>
+                    <div className={ui.container}>
+                        <div className={styles.plans}>
+                            {TIERS.map((tier) => (
+                                <article key={tier.name} className={styles.plan}>
+                                    {/* Heading so screen-reader users can jump between plans. */}
+                                    <h2 className={styles.name}>{tier.name}</h2>
+                                    <p className={styles.price}>
+                                        {tier.price}
+                                        <span>{tier.period}</span>
+                                    </p>
+                                    <p className={styles.tagline}>{tier.tagline}</p>
+                                    <ul className={styles.features}>
+                                        {tier.features.map((feature) => (
+                                            <li key={feature}>
+                                                <Check size={18} strokeWidth={2} aria-hidden />
+                                                {feature}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <Link href="/dashboard" className={tier.lead ? ui.primary : ui.quiet}>
+                                        {tier.cta}
+                                    </Link>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
                 </section>
 
-                <Reveal className={styles.tiers}>
-                    {TIERS.map((tier) => (
-                        <PricingCard key={tier.name} tier={tier} />
-                    ))}
-                </Reveal>
-
-                <section className={styles.faqSection}>
-                    <div className={styles.sectionHead}>
-                        <p className={styles.eyebrow}>FAQ</p>
-                        <h2 className={styles.sectionTitle}>The fine print.</h2>
+                <section className={styles.faq}>
+                    <div className={ui.container}>
+                        <h2 className={ui.heading}>The fine print.</h2>
+                        <dl className={styles.questions}>
+                            {FAQ.map((item) => (
+                                <div key={item.q}>
+                                    <dt className={styles.question}>{item.q}</dt>
+                                    <dd className={styles.answer}>{item.a}</dd>
+                                </div>
+                            ))}
+                        </dl>
                     </div>
-                    <dl className={styles.faqList}>
-                        {FAQ.map((item) => (
-                            <div key={item.q} className={styles.faqRow}>
-                                <dt className={styles.faqQ}>{item.q}</dt>
-                                <dd className={styles.faqA}>{item.a}</dd>
-                            </div>
-                        ))}
-                    </dl>
                 </section>
             </main>
             <Footer />

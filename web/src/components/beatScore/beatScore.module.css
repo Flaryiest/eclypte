@@ -1,0 +1,342 @@
+/* Hallmark · component: player · genre: atmospheric · theme: brand · states: 8 · contrast: pass · v2.0.0 */
+
+.root {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-2xl);
+    align-items: stretch;
+}
+
+/* ---- the reel ---- */
+.frame {
+    position: relative;
+    align-self: center;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: var(--radius-screen);
+    background: var(--color-surface);
+}
+
+.frame img {
+    object-fit: cover;
+}
+
+/* All shots stay decoded and stacked, so a cut is a swap, never a load. */
+.waiting {
+    visibility: hidden;
+}
+
+.shown {
+    visibility: visible;
+}
+
+.frame::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, color-mix(in oklab, var(--color-background) 80%, transparent));
+}
+
+.lyric {
+    position: absolute;
+    inset: auto var(--space-md) 14%;
+    z-index: var(--z-raised);
+    color: var(--color-primary);
+    font-family: var(--font-neue);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-align: center;
+}
+
+/* ---- heading, controls, score ---- */
+.panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+    min-width: 0;
+}
+
+.player {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+}
+
+.play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    box-sizing: border-box;
+    min-width: 11.5rem;
+    min-height: 48px;
+    padding-inline: var(--space-md) var(--space-lg);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-family: var(--font-neue);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.play:hover {
+    background: var(--color-secondary);
+}
+
+.play:active {
+    transform: translateY(1px);
+}
+
+.play:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.play:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sections {
+    position: relative;
+    display: flex;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+}
+
+.legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.option {
+    position: relative;
+    cursor: pointer;
+}
+
+.option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.option span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    color: var(--color-secondary);
+    font-weight: 500;
+}
+
+.option:hover span {
+    color: var(--color-primary);
+}
+
+.option input:checked + span {
+    background: var(--color-rule);
+    color: var(--color-primary);
+}
+
+.option input:focus-visible + span {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.hold {
+    color: var(--color-secondary);
+}
+
+.score {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    row-gap: var(--space-md);
+    align-items: center;
+}
+
+.rowName {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.shots {
+    display: flex;
+    gap: 4px;
+    height: clamp(7rem, 15vw, 13rem);
+}
+
+.shot,
+.shotActive {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    /* The gap belongs to the shot before the cut, so every cut stays on its beat. */
+    width: calc(var(--share) * 100% - 4px);
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.shot img,
+.shotActive img {
+    object-fit: cover;
+}
+
+.shots > :last-child {
+    width: calc(var(--share) * 100%);
+}
+
+/* Full colour at rest; while it plays, waiting shots sink into the ground. */
+.root[data-playing] .shot img {
+    opacity: 0.35;
+}
+
+.words {
+    position: relative;
+    height: 2rem;
+}
+
+.word,
+.wordActive {
+    position: absolute;
+    left: calc(var(--at) * 100% + var(--space-xs));
+    color: var(--color-muted);
+    font-size: 1.125rem;
+    line-height: 2rem;
+}
+
+.wordActive {
+    color: var(--color-primary);
+}
+
+.beat {
+    display: flex;
+    align-items: flex-end;
+    height: 4.5rem;
+}
+
+.beat span {
+    flex: 1 1 0;
+    height: calc(var(--level) * 100%);
+    border-left: 2px solid var(--color-muted);
+}
+
+.beat .downbeat {
+    border-left: 4px solid var(--color-primary);
+}
+
+/* The playhead is as wide as the track, so translateX percentages are beats. */
+.track {
+    position: absolute;
+    inset: 0 0 0 3.5rem;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.playhead {
+    height: 100%;
+    border-left: 3px solid var(--color-highlight);
+}
+
+@media (max-width: 60rem) {
+    .root {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+    }
+
+    .panel {
+        display: contents;
+    }
+
+    .panel > :first-child {
+        order: 1;
+    }
+
+    .frame {
+        order: 2;
+        justify-self: center;
+        width: min(68%, 22rem);
+    }
+
+    .player {
+        order: 3;
+    }
+}
+
+@media (max-width: 40rem) {
+    .root {
+        gap: var(--space-lg);
+    }
+
+    .frame {
+        width: 50%;
+    }
+
+    .player {
+        gap: var(--space-lg);
+    }
+
+    .controls {
+        gap: var(--space-sm);
+    }
+
+    .play {
+        min-width: 7rem;
+        padding-inline: var(--space-md);
+    }
+
+    .withSound {
+        display: none;
+    }
+
+    .option span {
+        padding-inline: var(--space-md);
+    }
+
+    .score,
+    .track {
+        --names: 2.75rem;
+    }
+
+    .score {
+        grid-template-columns: var(--names) minmax(0, 1fr);
+    }
+
+    .track {
+        left: var(--names);
+    }
+
+    .word,
+    .wordActive {
+        left: calc(var(--at) * 100% + var(--space-2xs));
+        font-size: 0.8125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .play {
+        transition: none;
+    }
+}

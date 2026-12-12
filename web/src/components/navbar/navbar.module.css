@@ -1,96 +1,99 @@
-.navbarContainer {
-    display: flex;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 1.5rem 2rem;
-    align-items: center;
-    justify-content: center;
+/* Hallmark · component: nav · genre: atmospheric · theme: brand · states: 8 · contrast: pass · v2.0.0 */
+
+/* Clear over the hero picture, solid once the page moves under it. */
+.bar {
     position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50000;
-    /* Always-on scrim: the grey nav links sit over the bright hero image
-       before any scroll, where a fully transparent bar fails contrast. */
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
-    backdrop-filter: none;
-    transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    inset: 0 0 auto 0;
+    z-index: var(--z-sticky-nav);
+    font-family: var(--font-neue);
 }
 
-.scrolled {
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+.bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-background);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
 }
 
-/* Deliberately minimal nav (three short items) — it fits down to ~320px by
-   shrinking gaps alone. If a fourth item or longer labels are ever added,
-   introduce a collapsed/hamburger pattern instead of shrinking further. */
-.navbar {
+.scrolled::before {
+    opacity: 1;
+}
+
+.inner {
     display: flex;
-    width: 80%;
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-}
-
-.navLeft {
-    display: flex;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: var(--space-md);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--container);
+    height: var(--nav-height);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
 }
 
 .logo {
-    font-size: 1.3rem;
-    font-weight: 500;
-    font-family: var(--font-eiko);
-}
-
-.navRight {
-    display: flex;
-    gap: 1rem;
-    flex-direction: row;
-}
-
-.navList {
-    display: flex;
-    gap: 4rem;
-    flex-direction: row;   
-}
-
-.navLink {
-    color: var(--color-secondary);
-    font-weight: 400;
-    font-size: 1rem;
-    font-family: var(--font-neue);
-    transition: color 0.2s ease-in-out;
-}
-
-.navLink:hover {
     color: var(--color-primary);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
 }
 
-.navButton {
+.links {
+    display: flex;
+    gap: 28px;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
     background: transparent;
-    border-radius: 0.5rem;
+    color: var(--color-primary);
+    font-family: var(--font-neue);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
-@media (max-width: 768px) {
-    .navbarContainer {
-        padding: 1.8rem 3rem;
-    }
+.link:hover {
+    text-decoration-color: currentColor;
+}
 
-    .navbar {
-        width: 100%;
-    }
+.link:active {
+    color: var(--color-secondary);
+}
 
-    .navList {
-        gap: 2.4rem;
+.logo:focus-visible,
+.link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+    .links {
+        gap: var(--space-md);
     }
 
     .logo {
-        font-size: 1.1rem;
+        font-size: 1.375rem;
     }
+}
 
-    .navLink {
-        font-size: 1rem;
+@media (prefers-reduced-motion: reduce) {
+    .bar::before {
+        transition: none;
     }
 }

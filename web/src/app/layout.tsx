@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from 'next-themes'
 import { ClerkProvider } from '@clerk/nextjs'
 import "./globals.css";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-});
 
 const neueMontreal = localFont({
   src: [
@@ -20,17 +14,6 @@ const neueMontreal = localFont({
     { path: "../../public/fonts/PPNeueMontreal-Bold.otf", weight: "700" },
   ],
   variable: "--font-neue",
-});
-
-const eiko = localFont({
-  src: [
-    { path: "../../public/fonts/PPEiko-Thin.otf", weight: "100" },
-    { path: "../../public/fonts/PPEiko-LightItalic.otf", weight: "300", style: "italic" },
-    { path: "../../public/fonts/PPEiko-Medium.otf", weight: "500" },
-    { path: "../../public/fonts/PPEiko-Heavy.otf", weight: "800" },
-    { path: "../../public/fonts/PPEiko-BlackItalic.otf", weight: "900", style: "italic" },
-  ],
-  variable: "--font-eiko",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html suppressHydrationWarning lang="en">
-      <body className={`${outfit.variable} ${neueMontreal.variable} ${eiko.variable}`}>
+      <body className={neueMontreal.variable}>
         <ClerkProvider>
           <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
               {children}

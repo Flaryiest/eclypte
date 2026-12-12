@@ -1,137 +1,126 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import styles from "./demo.module.css"
 import Navbar from "@components/navbar/navbar"
 import Footer from "@components/footer/footer"
-import Reveal from "@components/reveal/reveal"
-import StepCard from "@components/stepCard/stepCard"
-import CtaShapes from "@components/ctaShapes/ctaShapes"
-import { DemoReel, DemoTile } from "@/components/demo/demoPlayer"
+import { DemoReel, DemoTile } from "@components/demo/demoPlayer"
+import { FilmScreen } from "@components/film/film"
+import ui from "../marketing.module.css"
+import styles from "./demo.module.css"
+
+export const metadata: Metadata = {
+    title: "Demo, AMVs cut by Eclypte",
+    description: "Four finished cuts, each made from one song and one film.",
+}
+
+const STEPS = [
+    {
+        title: "Upload your clips",
+        line: "One MP4 film and one song. The agent takes it from there.",
+    },
+    {
+        title: "Choose your style",
+        line: "Pick Reels or YouTube, set the trim and write a creative brief.",
+    },
+    {
+        title: "Render & share",
+        line: "It renders in the cloud. Send it to Instagram when you’re happy with it.",
+    },
+]
 
 export default function DemoPage() {
     return (
-        <div className={styles.page}>
+        <div className={ui.page} data-theme="night">
             <Navbar />
-            <main className={styles.main}>
-                <section className={styles.hero}>
-                    <p className={styles.eyebrow}>Demo Reel</p>
-                    <h1 className={styles.title}>
-                        See Eclypte
-                        <br />
-                        in motion.
-                    </h1>
-                    <p className={styles.subtitle}>
-                        One song. One source clip. A finished AMV — cut to the beat by the agent,
-                        rendered in the cloud.
-                    </p>
-                </section>
-
-                <DemoReel>
-                    <section className={styles.featuredSection}>
-                        <div className={styles.featuredFrame}>
-                            <DemoTile
-                                id="babydoll"
-                                featured
-                                src="/demo/web/Babydoll.mp4"
-                                poster="/demo/posters/Babydoll.webp"
-                                label="Babydoll × Project Hail Mary"
-                            />
-                        </div>
-                        <div className={styles.featuredMeta}>
-                            <p className={styles.featuredTag}>Featured cut</p>
-                            <h2 className={styles.featuredTitle}>
-                                Babydoll <span className={styles.cross}>×</span> Project Hail Mary
-                            </h2>
-                            <ul className={styles.metaRow}>
-                                <li>Song · Babydoll</li>
-                                <li>Source · Project Hail Mary</li>
-                                <li>0:48</li>
-                                <li>1080p</li>
-                            </ul>
-                            <p className={styles.featuredBlurb}>
-                                Impact frames land on the downbeats, holds breathe through the verse.
-                                Press play — nothing loads until you do.
+            <DemoReel>
+                <main>
+                    <section>
+                        <FilmScreen
+                            id="babydoll"
+                            className={styles.opener}
+                            loop="/demo/loops/BabydollStation.mp4"
+                            full="/demo/web/Babydoll.mp4"
+                            poster="/demo/posters/BabydollStation.webp"
+                            label="Project Hail Mary cut to Babydoll"
+                        >
+                            <h1 className={ui.headline}>See Eclypte in motion.</h1>
+                            <p className={`${ui.line} ${styles.openerLine}`}>
+                                One song and one film, cut to the beat and rendered in the cloud.
+                            </p>
+                        </FilmScreen>
+                        <div className={ui.container}>
+                            <p className={`${ui.caption} ${styles.credit}`}>
+                                <span>Project Hail Mary</span> cut to Babydoll
+                                <time dateTime="PT1M40S">1:40</time>
                             </p>
                         </div>
                     </section>
 
-                    <section className={styles.gallerySection}>
-                        <div className={styles.sectionHead}>
-                            <p className={styles.eyebrow}>The Gallery</p>
-                            <h2 className={styles.sectionTitle}>More from the cutting room.</h2>
+                    <section className={styles.gallery}>
+                        <div className={ui.container}>
+                            <div className={ui.head}>
+                                <h2 className={`${ui.heading} ${ui.wide}`}>More from the cutting room.</h2>
+                                <p className={ui.lead}>
+                                    Impact frames land on the downbeats. Holds breathe through the verse.
+                                </p>
+                            </div>
+                            <div className={styles.cuts} data-kind="product">
+                                <figure className={styles.full}>
+                                    <DemoTile
+                                        id="shape"
+                                        src="/demo/web/ShapeOfYou.mp4"
+                                        poster="/demo/posters/ShapeOfYouPlanet.webp"
+                                        label="Super Mario Galaxy cut to Shape of You"
+                                    />
+                                    <figcaption className={`${ui.caption} ${styles.credit}`}>
+                                        <span>Super Mario Galaxy</span> cut to Shape of You
+                                        <time dateTime="PT4M23S">4:23</time>
+                                    </figcaption>
+                                </figure>
+                                <figure className={styles.tall}>
+                                    <DemoTile
+                                        id="mobile"
+                                        orientation="portrait"
+                                        src="/demo/web/ShapeOfYouMobile.mp4"
+                                        poster="/demo/posters/ShapeOfYouMobileLuigi.webp"
+                                        label="Super Mario Galaxy cut to Shape of You, vertical"
+                                    />
+                                    <figcaption className={`${ui.caption} ${styles.credit}`}>
+                                        <span>Vertical</span> for Reels
+                                        <time dateTime="PT1M14S">1:14</time>
+                                    </figcaption>
+                                </figure>
+                                <figure>
+                                    <DemoTile
+                                        id="headshot"
+                                        src="/demo/web/Headshot.mp4"
+                                        poster="/demo/posters/HeadshotSilhouette.webp"
+                                        label="Project Hail Mary cut to Headshot"
+                                    />
+                                    <figcaption className={`${ui.caption} ${styles.credit}`}>
+                                        <span>Project Hail Mary</span> cut to Headshot
+                                        <time dateTime="PT3M59S">3:59</time>
+                                    </figcaption>
+                                </figure>
+                            </div>
                         </div>
-                        <Reveal className={styles.galleryGrid}>
-                            <figure className={styles.galleryItem}>
-                                <DemoTile
-                                    id="shape"
-                                    src="/demo/web/ShapeOfYou.mp4"
-                                    poster="/demo/posters/ShapeOfYou.webp"
-                                    label="Shape of You × Super Mario Galaxy"
-                                />
-                                <figcaption className={styles.tileCaption}>
-                                    Shape of You <span className={styles.cross}>×</span> Super Mario Galaxy
-                                </figcaption>
-                            </figure>
-                            <figure className={styles.galleryItem}>
-                                <DemoTile
-                                    id="headshot"
-                                    src="/demo/web/Headshot.mp4"
-                                    poster="/demo/posters/Headshot.webp"
-                                    label="Headshot × Project Hail Mary"
-                                />
-                                <figcaption className={styles.tileCaption}>
-                                    Headshot <span className={styles.cross}>×</span> Project Hail Mary
-                                </figcaption>
-                            </figure>
-                            <figure className={`${styles.galleryItem} ${styles.galleryPortraitItem}`}>
-                                <DemoTile
-                                    id="mobile"
-                                    orientation="portrait"
-                                    src="/demo/web/ShapeOfYouMobile.mp4"
-                                    poster="/demo/posters/ShapeOfYouMobile.webp"
-                                    label="Shape of You — vertical Reels cut"
-                                />
-                                <figcaption className={styles.tileCaption}>
-                                    Shape of You <span className={styles.cross}>·</span> Vertical / Reels
-                                </figcaption>
-                            </figure>
-                        </Reveal>
                     </section>
-                </DemoReel>
 
-                <section className={styles.howSection}>
-                    <div className={styles.sectionHead}>
-                        <p className={styles.eyebrow}>How it was made</p>
-                        <h2 className={styles.sectionTitle}>Three steps. No timeline scrubbing.</h2>
-                    </div>
-                    <Reveal className={styles.stepsGrid}>
-                        <StepCard
-                            number="01"
-                            title="Upload your clips"
-                            description="Drop in a source video and a song. WAV and MP4 in, the agent takes it from there."
-                        />
-                        <StepCard
-                            number="02"
-                            title="Choose your style"
-                            description="Pick Reels or YouTube, set the trim and a creative brief. The agent matches cuts to the beat."
-                        />
-                        <StepCard
-                            number="03"
-                            title="Render & share"
-                            description="Render in the cloud, preview instantly, and send straight to Instagram when it's ready."
-                        />
-                    </Reveal>
-                </section>
-
-                <section className={styles.ctaSection}>
-                    <Reveal className={styles.cta}>
-                        <CtaShapes>
-                            <Link href="/dashboard" className={styles.ctaButton}>
-                                Make your own →
-                            </Link>
-                        </CtaShapes>
-                    </Reveal>
-                </section>
-            </main>
+                    <section className={styles.how}>
+                        <div className={ui.container}>
+                            <h2 className={ui.heading}>Three steps. No timeline scrubbing.</h2>
+                            <ol className={styles.steps}>
+                                {STEPS.map((step) => (
+                                    <li key={step.title}>
+                                        <h3 className={styles.stepTitle}>{step.title}</h3>
+                                        <p className={ui.lead}>{step.line}</p>
+                                    </li>
+                                ))}
+                            </ol>
+                            <Link className={ui.primary} href="/dashboard">Make your own</Link>
+                        </div>
+                    </section>
+                </main>
+            </DemoReel>
             <Footer />
         </div>
     )
